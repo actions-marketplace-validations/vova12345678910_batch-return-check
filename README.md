@@ -1,5 +1,8 @@
 # Batch Return Check
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/batch-return-check/blob/main/LICENSE)
+Free checker and CLI under MIT. Paid downloads are licensed separately.
+
 Catch duplicate custom IDs before a batch upload. The free Action checks one JSONL request manifest offline.
 
 **[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/) · [Buy Batch Return Ledger for $39 once](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)**

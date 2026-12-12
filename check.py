@@ -38,7 +38,7 @@ def main():
         count = len(manifest(args.manifest))
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
-        print("If this check caught a bug, a star or a reproducible example on the Batch Return Check repository helps.", file=sys.stderr)
+        print("Caught a bug before production? Star this free checker on GitHub: https://github.com/vova12345678910/batch-return-check", file=sys.stderr)
         return 1
     except OSError as exc:
         print(str(exc), file=sys.stderr)
