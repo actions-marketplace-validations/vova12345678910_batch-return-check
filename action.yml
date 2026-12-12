@@ -1,11 +1,11 @@
 name: Batch Return Check
-description: Detect duplicate request IDs and malformed envelopes in one LLM batch JSONL manifest.
+description: "Detect duplicate request IDs and malformed envelopes in one LLM batch JSONL manifest."
 branding:
   icon: list
   color: blue
 inputs:
   manifest:
-    description: Relative path to the request JSONL
+    description: "Relative path to the request JSONL"
     required: true
 runs:
   using: composite

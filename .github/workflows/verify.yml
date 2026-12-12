@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test metadata and checker exit codes
+        run: python3 -m unittest discover -s tests -v
       - run: |
           echo '{"custom_id":"one","method":"POST","url":"/v1/responses","body":{}}' > good.jsonl
           cat good.jsonl good.jsonl > duplicate.jsonl
