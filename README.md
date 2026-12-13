@@ -1,5 +1,11 @@
 # Batch Return Check
 
+<!-- studio-checkout -->
+[![Buy Studio Edition ($39) — Instant Download](https://img.shields.io/badge/Buy%20Studio%20Edition%20%C2%B7%20%2439-Instant%20Download-086149?style=for-the-badge)](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+
+**Batch Return Ledger** · Before you pay for a retry, match request IDs to results and errors to avoid repeating completed work. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/)
+<!-- /studio-checkout -->
+
 [![Featured in Awesome-Tools](https://img.shields.io/badge/Featured_in-Awesome--Tools-17654b)](https://github.com/YSGStudyHards/Awesome-Tools) <!-- accepted-list:YSGStudyHards/Awesome-Tools -->
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/batch-return-check/blob/main/LICENSE)
@@ -7,7 +13,6 @@ Free checker and CLI under MIT. Paid downloads are licensed separately.
 
 Catch duplicate custom IDs before a batch upload. The free Action checks one JSONL request manifest offline.
 
-**[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/) · [Buy Batch Return Ledger for $39 once](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)**
 
 **Paid edition** — Match results and errors to requests and export retry candidates without resending completed work.
 
