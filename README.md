@@ -1,5 +1,7 @@
 # Batch Return Check
 
+[![Featured in Awesome-Tools](https://img.shields.io/badge/Featured_in-Awesome--Tools-17654b)](https://github.com/YSGStudyHards/Awesome-Tools) <!-- accepted-list:YSGStudyHards/Awesome-Tools -->
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/batch-return-check/blob/main/LICENSE)
 Free checker and CLI under MIT. Paid downloads are licensed separately.
 
