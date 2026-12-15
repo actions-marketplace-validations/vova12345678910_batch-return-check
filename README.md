@@ -1,9 +1,9 @@
 # Batch Return Check
 
 <!-- studio-checkout -->
-[![Buy Studio Edition ($39) — Instant Download](https://img.shields.io/badge/Buy%20Studio%20Edition%20%C2%B7%20%2439-Instant%20Download-086149?style=for-the-badge)](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+[![$19 Instant Unlock · Studio Edition](https://img.shields.io/badge/Studio%20Edition-%2419%20Instant%20Unlock-086149?style=for-the-badge)](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
 
-**Batch Return Ledger** · Before you pay for a retry, match request IDs to results and errors to avoid repeating completed work. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/)
+**Batch Return Ledger Studio** · Before you pay for a retry, match request IDs to results and errors to avoid repeating completed work. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/)
 <!-- /studio-checkout -->
 
 [![Featured in Awesome-Tools](https://img.shields.io/badge/Featured_in-Awesome--Tools-17654b)](https://github.com/YSGStudyHards/Awesome-Tools) <!-- accepted-list:YSGStudyHards/Awesome-Tools -->
@@ -79,6 +79,6 @@ Batch Return Ledger matches the downloaded output and error files to their origi
 
 **Sample guarantee.** On Python 3.9+, the included four-request fixture produces two completions, one expired retry candidate and one missing request.
 
-[Get Batch Return Ledger · $39 perpetual organization license](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+[Batch Return Ledger Studio · $19 Instant Unlock](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
 
 [Batch API file formats](https://developers.openai.com/api/docs/guides/batch)
