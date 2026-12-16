@@ -1,53 +1,39 @@
 # Batch Return Check
 
-<!-- studio-checkout -->
-[![$19 Instant Unlock · Studio Edition](https://img.shields.io/badge/Studio%20Edition-%2419%20Instant%20Unlock-086149?style=for-the-badge)](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+**Find malformed requests before a batch upload.** Check one JSONL manifest for duplicate IDs, ambiguous JSON fields, mixed models and mismatched endpoints.
 
-**Batch Return Ledger Studio** · Before you pay for a retry, match request IDs to results and errors to avoid repeating completed work. [Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/)
-<!-- /studio-checkout -->
+[Try the free browser checker](https://developer-release-checks.peakedart9.chatgpt.site/batch-return/) · [Run the CLI](#run-locally) · [Use the GitHub Action](#github-action)
 
 [![Featured in Awesome-Tools](https://img.shields.io/badge/Featured_in-Awesome--Tools-17654b)](https://github.com/YSGStudyHards/Awesome-Tools) <!-- accepted-list:YSGStudyHards/Awesome-Tools -->
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/batch-return-check/blob/main/LICENSE)
-Free checker and CLI under MIT. Paid downloads are licensed separately.
-
-Catch duplicate custom IDs before a batch upload. The free Action checks one JSONL request manifest offline.
-
-
-**Paid edition** — Match results and errors to requests and export retry candidates without resending completed work.
-
-```text
-Before  [exit 1]  line 2: duplicate custom_id 'a'
-After   [exit 0]  2 request IDs checked
-```
-
-Change the second custom ID from a to b.
-
-**Median 31.83 ms · p95 35.72 ms** · First output line shown for each run. 40 local processes on macOS ARM64, Python 3.11.0, corrected fixture, one warm-up. Includes process startup. Nearest-rank p95 is the 38th sorted duration. These timings describe this small check only.
-
 [![Verify](https://github.com/vova12345678910/batch-return-check/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/batch-return-check/actions/workflows/verify.yml)
 
-## Reproduce the result
+## Run locally
 
-Run in a fresh clone using Bash. The example creates or replaces the named fixture files. The first check intentionally exits 1.
+The CLI and Action are free under MIT. Use Python 3.9+ with no additional packages. The example deliberately exits 1. Your files stay on the machine running the check.
 
 ```bash
-printf '%s' '{"custom_id":"a","method":"POST","url":"/v1/responses","body":{"model":"fixture","input":"Hello"}}
-{"custom_id":"a","method":"POST","url":"/v1/responses","body":{"model":"fixture","input":"Hello"}}
-' > requests.jsonl
-python3 check.py requests.jsonl
-printf '%s' '{"custom_id":"a","method":"POST","url":"/v1/responses","body":{"model":"fixture","input":"Hello"}}
-{"custom_id":"b","method":"POST","url":"/v1/responses","body":{"model":"fixture","input":"Hello"}}
-' > requests.jsonl
-python3 check.py requests.jsonl
+git clone --depth 1 https://github.com/vova12345678910/batch-return-check.git
+cd batch-return-check
+python3 check.py examples/requests.jsonl
 ```
 
-## Run the free check in CI
+```text
+line 2: mixed models. Split requests by model.
+```
 
-Save as `.github/workflows/release-check.yml`. Commit your input files or adjust the paths to your own checked-out data.
+Line 2 selects another model. Split the requests by model or change example-b to example-a to pass this structural check.
+
+## Input and limits
+
+Use one JSON object per line. Each request needs a unique nonblank string `custom_id`, method `POST`, a `/v1/` path and an object `body`. The checker compares model names when supplied. Example model names are placeholders. Endpoint-specific payload validation and model availability are outside this check.
+
+## GitHub Action
+
+Replace the failing example paths with your own checked-in files. This example follows main. Pin a reviewed commit SHA for reproducible runs.
 
 ```yaml
-name: Release check
+name: Batch Return Check
 on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -56,29 +42,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: vova12345678910/batch-return-check@1d748d9740fe71799c6e541cdcad3268e86cbf13
+      - uses: vova12345678910/batch-return-check@main
         with:
-          manifest: 'requests.jsonl'
+          manifest: examples/requests.jsonl
 ```
 
-## What the paid report adds
+Exit 0 means the check passed. Exit 1 flags a finding. Exit 2 indicates an input or configuration error, except that malformed JSONL requests are findings. Run the regression tests with `python3 -m unittest discover -s tests -v`.
 
-The paid example separates four IDs into two completions, one expired request and one missing result. Investigate missing results before retrying.
+## Optional Studio edition
 
-**Illustrative cost calculation** — At an assumed $0.02 per request, avoiding 2,000 duplicate completions saves $40. Actual charges depend on the workload.
+Match the request manifest to output and error files. Separate completions, missing results and retry candidates before sending another batch. [View a sample report](https://developer-release-checks.peakedart9.chatgpt.site/samples/batch-example.html).
 
-## File format and limitations
-
-Check a single OpenAI Batch API request manifest for missing or duplicate custom IDs and invalid request envelopes before uploading it. Requires Python 3.9+. Run locally with `python3 check.py requests.jsonl`. A clean input exits 0, invalid contents exit 1, and a file access failure exits 2. The provider separately validates model and endpoint-specific payloads.
-
-## Reconcile a finished batch
-
-Batch Return Ledger matches the downloaded output and error files to their original request IDs. It writes local HTML and JSON reports and can export the original bodies of retry candidates. Missing IDs stay out of that export.
-
-[View the HTML report produced by the paid example](https://developer-release-checks.peakedart9.chatgpt.site/samples/batch-example.html).
-
-**Sample guarantee.** On Python 3.9+, the included four-request fixture produces two completions, one expired retry candidate and one missing request.
-
-[Batch Return Ledger Studio · $19 Instant Unlock](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
-
-[Batch API file formats](https://developers.openai.com/api/docs/guides/batch)
+<!-- studio-checkout -->
+[**Batch Return Ledger Studio · $19 one-time download**](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+<!-- /studio-checkout -->

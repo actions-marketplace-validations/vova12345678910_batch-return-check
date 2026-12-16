@@ -1,5 +1,5 @@
 name: Batch Return Check
-description: "Detect duplicate request IDs and malformed envelopes in one LLM batch JSONL manifest."
+description: "Validate JSONL request IDs, duplicate fields, envelopes and endpoint and model consistency."
 branding:
   icon: list
   color: blue

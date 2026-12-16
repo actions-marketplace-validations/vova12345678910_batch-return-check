@@ -1,0 +1,2 @@
+{"custom_id":"a","method":"POST","url":"/v1/responses","body":{"model":"example-a"}}
+{"custom_id":"b","method":"POST","url":"/v1/responses","body":{"model":"example-b"}}
