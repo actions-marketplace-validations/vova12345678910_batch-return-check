@@ -54,5 +54,5 @@ Exit 0 means the check passed. Exit 1 flags a finding. Exit 2 indicates an input
 Match the request manifest to output and error files. Separate completions, missing results and retry candidates before sending another batch. [View a sample report](https://developer-release-checks.peakedart9.chatgpt.site/samples/batch-example.html).
 
 <!-- studio-checkout -->
-[**Batch Return Ledger Studio · $19 one-time download**](https://app.lava.top/products/ba0be869-d50e-4cc5-a21f-a187ae6cd60f)
+[**Batch Return Ledger Studio · $19 one-time download · USDT BEP20**](https://developer-qa-checkout-counts.peakedart9.chatgpt.site/buy/batch-return)
 <!-- /studio-checkout -->
